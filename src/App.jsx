@@ -3,12 +3,12 @@ import { useState, useEffect } from 'react'
 import './App.css'
 
 const cardImages = [
-  { "src": "/img/bag.png" },
-  { "src": "/img/chest.png" },
-  { "src": "/img/coins.png" },
-  { "src": "/img/key.png" },
-  { "src": "/img/gold.png" },
-  { "src": "/img/stars.png" }
+  { "src": "/img/bag.png", matched: false },
+  { "src": "/img/chest.png", matched: false },
+  { "src": "/img/coins.png", matched: false },
+  { "src": "/img/key.png", matched: false },
+  { "src": "/img/gold.png", matched: false },
+  { "src": "/img/stars.png", matched: false }
 ]
 
 function App() {
@@ -36,11 +36,24 @@ function App() {
   useEffect(() => {
     if (choiceOne && choiceTwo ) {
       if(choiceOne.src === choiceTwo.src){
-        console.log("They are the same")
-      } else console.log("They are not the same")
-      resetTurn()
+        setCards(prevCards => {
+          return prevCards.map(card =>{
+            if (card.src === choiceOne.src) {
+              return {...card, matched: true}
+            } else {
+              return card
+            }
+          })
+        })
+        resetTurn()
+      } else { 
+        
+        resetTurn()
+      }
     }
   }, [choiceOne, choiceTwo])
+
+  console.log(cards)
 
   //reset choices and increase turn
   const resetTurn = () => {
