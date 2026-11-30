@@ -1,5 +1,5 @@
 .App {
-  max-width: 860px;
+  max-width: 1100px;
   margin: 40px auto;
 }
 
@@ -17,4 +17,11 @@ button {
 button:hover {
   background: #c23866;
   color: #fff;
+}
+.card-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  grid-gap: 20px;
+  justify-content: center;
+  margin-top: 40px;
 }
