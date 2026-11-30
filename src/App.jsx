@@ -47,8 +47,7 @@ function App() {
         })
         resetTurn()
       } else { 
-        
-        resetTurn()
+        setTimeout(() => resetTurn(), 1000)
       }
     }
   }, [choiceOne, choiceTwo])
@@ -68,7 +67,8 @@ function App() {
       <button onClick={shuffleCards}>New Game</button>
       <div className="card-grid">
         {cards.map(card => (
-          <SingleCard key={card.id} card={card} handleChoice={handleChoice}/>
+          <SingleCard key={card.id} card={card} handleChoice={handleChoice} 
+          flipped={card === choiceOne || card === choiceTwo || card.matched}/>
         ))}
       </div>
     </div>
