@@ -1,5 +1,5 @@
 import SingleCard from './components/SingleCard'
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import './App.css'
 
 const cardImages = [
@@ -16,6 +16,8 @@ function App() {
   const [turns, setTurns] = useState(0)
   const [choiceOne, setChoiceOne ] = useState(null)
   const [choiceTwo, setChoiceTwo ] = useState(null)
+  const [disabled, setDisabled] = useState(false)
+  const lockBoard = useRef(false)
 
   //shuffle cards
   const shuffleCards = () => {
@@ -25,16 +27,25 @@ function App() {
     
     setCards(shuffledCards)
     setTurns(0)
+    lockBoard.current = false
   }
 
   //handle a choice
   const handleChoice = (card) => {
-    choiceOne ? setChoiceTwo(card) : setChoiceOne(card)
+    if (lockBoard.current ||disabled) return
+    if (card === choiceOne) return
+    if(choiceOne){
+      setChoiceTwo(card)
+      setDisabled(true)
+    } else {
+      setChoiceOne(card)
+    }
   }
 
   //compare selected cards
   useEffect(() => {
     if (choiceOne && choiceTwo ) {
+      setDisabled(true)
       if(choiceOne.src === choiceTwo.src){
         setCards(prevCards => {
           return prevCards.map(card =>{
@@ -59,6 +70,8 @@ function App() {
     setChoiceOne(null)
     setChoiceTwo(null)
     setTurns(prevTurns => prevTurns + 1)
+    setDisabled(false)
+    lockBoard.current = false
   }
 
   return (
@@ -68,7 +81,9 @@ function App() {
       <div className="card-grid">
         {cards.map(card => (
           <SingleCard key={card.id} card={card} handleChoice={handleChoice} 
-          flipped={card === choiceOne || card === choiceTwo || card.matched}/>
+          flipped={card === choiceOne || card === choiceTwo || card.matched}
+          disabled={disabled}
+          />
         ))}
       </div>
     </div>
